@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Secret Eid Gift for Muna ❤️</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:black;
+    overflow:hidden;
+}
+
+/* Login page */
+#loginPage{
+    position:fixed;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:black;
+    z-index:10;
+}
+
+#loginPage img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    margin-bottom:20px;
+    object-fit:cover;
+    opacity:0.8;
+}
+
+#loginPage input[type="password"]{
+    padding:10px;
+    font-size:18px;
+    border:none;
+    border-radius:5px;
+    outline:none;
+    pointer-events:auto;
+}
+
+#loginPage button{
+    padding:10px 20px;
+    margin-top:10px;
+    font-size:18px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    background:red;
+    color:white;
+    pointer-events:auto;
+}
+
+/* Main content hidden initially */
+#mainContent{
+    display:none;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    width:100%;
+}
+
+/* Rain */
+.rain{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:url("https://i.imgur.com/NM5Qp6T.png");
+    animation:rain 0.3s linear infinite;
+    opacity:0.3;
+    pointer-events:none;
+}
+
+/* Stars */
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:url("https://i.imgur.com/YKY28eT.png");
+    animation:stars 10s linear infinite;
+    opacity:0.4;
+    pointer-events:none;
+}
+
+/* Heart */
+.heart{
+    width:200px;
+    height:200px;
+    background:red;
+    position:relative;
+    transform:rotate(-45deg);
+    margin:auto;
+    animation:beat 1s infinite;
+    cursor:pointer;
+    overflow:hidden;
+    z-index:1;
+}
+.heart::before,
+.heart::after{
+    content:"";
+    width:200px;
+    height:200px;
+    background:red;
+    border-radius:50%;
+    position:absolute;
+}
+.heart::before{top:-100px; left:0;}
+.heart::after{left:100px; top:0;}
+@keyframes beat{
+    0%{transform:rotate(-45deg) scale(1);}
+    50%{transform:rotate(-45deg) scale(1.1);}
+    100%{transform:rotate(-45deg) scale(1);}
+}
+
+/* Photo inside heart */
+.photo{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0.3;
+    top:0; left:0;
+    transform:rotate(45deg) scale(1.1);
+    z-index:1;
+}
+
+/* Name */
+.name{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+    text-shadow:0 0 10px white;
+    z-index:3;
+}
+
+/* Typing message */
+.typing{
+    margin-top:40px;
+    color:white;
+    font-size:22px;
+    border-right:3px solid white;
+    white-space:nowrap;
+    overflow:hidden;
+    width:0;
+    animation:typing 4s steps(40,end) forwards,
+              blink .7s infinite;
+}
+@keyframes typing{
+    from{width:0}
+    to{width:420px}
+}
+@keyframes blink{
+    50%{border-color:transparent}
+}
+</style>
+</head>
+<body>
+
+<!-- Login Page -->
+<div id="loginPage">
+    <img src="muna.jpg" alt="Muna Logo">
+    <input type="password" id="password" placeholder="Enter password">
+    <button onclick="checkPassword()">Enter</button>
+</div>
+
+<!-- Main Content -->
+<div id="mainContent">
+    <div class="rain"></div>
+    <div class="stars"></div>
+
+    <div class="heart">
+        <img src="muna.jpg" class="photo">
+        <div class="name">Muna ❤️</div>
+    </div>
+
+    <div class="typing"   >Eid Mubarak my love ❤️ _ munachi!</div>
+
+    <audio id="loveSong" preload="auto" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+// Check password
+function checkPassword(){
+    const pw = document.getElementById("password").value;
+    if(pw === "mohamed"){
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+
+        // Try autoplay
+        const song = document.getElementById("loveSong");
+        song.play().catch(err=>{
+            console.log("Autoplay blocked, first click needed", err);
+        });
+    } else {
+        alert("Wrong password ❌");
+    }
+}
+
+// If autoplay blocked, first click anywhere plays music
+document.body.addEventListener("click", ()=>{
+    const song = document.getElementById("loveSong");
+    song.play().catch(()=>{}); // ignore errors
+},{once:true});
+
+// Pop-up on heart click
+document.querySelector(".heart").addEventListener("click", ()=>{
+    alert("I love you ❤️ Happy Eid");
+});
+</script>
+
+</body>
+</html>
